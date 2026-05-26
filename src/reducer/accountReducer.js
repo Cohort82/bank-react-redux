@@ -1,0 +1,24 @@
+import {DEPOSIT, WITHDRAW} from "../actions/accountActions.js";
+
+/*
+type State = {
+    balance: number,
+    owner: string,
+    accountNumber: string
+}
+ */
+
+// state = {balance: 0}, action = {type: DEPOSIT, payload: 10} -> {balance: 10}
+export const accountReducer = (state, action) => {
+    switch (action.type) {
+        case DEPOSIT:
+            return {...state, balance: state.balance + action.payload};
+        case WITHDRAW:
+            return {
+                ...state,
+                balance: state.balance - action.payload >= 0 ? state.balance - action.payload : state.balance
+            };
+        default:
+            return state;
+    }
+}
