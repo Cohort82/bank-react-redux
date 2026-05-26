@@ -8,7 +8,6 @@ type State = {
 }
  */
 
-// state = {balance: 0}, action = {type: DEPOSIT, payload: 10} -> {balance: 10}
 export const accountReducer = (state, action) => {
     switch (action.type) {
         case DEPOSIT:
