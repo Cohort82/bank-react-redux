@@ -1,10 +1,10 @@
 import {DEPOSIT, WITHDRAW} from "../actions/accountActions.js";
+import {PUT_QUOTE} from "../actions/quoteActions.js";
 
 /*
 type State = {
     balance: number,
-    owner: string,
-    accountNumber: string
+    quote: string,
 }
  */
 
@@ -17,6 +17,8 @@ export const accountReducer = (state, action) => {
                 ...state,
                 balance: state.balance - action.payload >= 0 ? state.balance - action.payload : state.balance
             };
+        case PUT_QUOTE:
+            return {...state, quote: action.payload};
         default:
             return state;
     }
